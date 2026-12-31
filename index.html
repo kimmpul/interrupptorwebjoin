@@ -1,0 +1,2197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE INTERRUPTOR — Komunitas Discord</title>
+<meta name="description" content="THE INTERRUPTOR — server Discord dengan AI chat, HD photo, Pinterest finder, hapus background AI, streak, play music, konversi sosmed, auto bypass link, script roblox finder, mini games, forum, dan banyak lagi. Komunitas yang ramah dan sopan." />
+<meta name="theme-color" content="#050505" />
+<meta name="robots" content="index,follow" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#040404;
+    --txt:#f5f5f5;
+    --muted:#b4b4b4;
+    --dim:#7a7a7a;
+    --err:#ff8080;
+    --radius:20px;
+    --maxw:1120px;
+  }
+
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html.splash-active{overflow:hidden}
+
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+  body.sheet-open{overflow:hidden}
+
+  /* ── AURORA BACKGROUND ──────────────────── */
+  .aurora{
+    position:fixed;inset:0;z-index:0;
+    pointer-events:none;overflow:hidden;
+    contain:strict;
+  }
+  .aurora span{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(64px);
+    will-change:transform;
+    transform:translate3d(0,0,0);
+    opacity:.6;
+  }
+  .aurora span:nth-child(1){
+    width:62vmin;height:62vmin;
+    top:-18vmin;left:-10vmin;
+    background:radial-gradient(circle at 42% 45%,
+      rgba(255,255,255,.55) 0%,
+      rgba(255,255,255,.18) 45%,
+      transparent 72%);
+    animation:aurora1 26s ease-in-out infinite alternate;
+  }
+  @keyframes aurora1{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(10vw,5vh,0) scale(1.12)}
+    100%{transform:translate3d(20vw,10vh,0) scale(1.05)}
+  }
+  .aurora span:nth-child(2){
+    width:68vmin;height:68vmin;
+    top:-22vmin;right:-16vmin;
+    background:radial-gradient(circle at 55% 42%,
+      rgba(210,235,255,.5) 0%,
+      rgba(190,215,255,.14) 50%,
+      transparent 74%);
+    animation:aurora2 32s ease-in-out infinite alternate;
+  }
+  @keyframes aurora2{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-12vw,8vh,0) scale(1.1)}
+    100%{transform:translate3d(-20vw,14vh,0) scale(1.18)}
+  }
+  .aurora span:nth-child(3){
+    width:56vmin;height:56vmin;
+    bottom:-18vmin;left:28%;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(235,215,255,.4) 0%,
+      rgba(210,190,255,.1) 48%,
+      transparent 70%);
+    animation:aurora3 36s ease-in-out infinite alternate;
+  }
+  @keyframes aurora3{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-14vw,-10vh,0) scale(1.16)}
+    100%{transform:translate3d(10vw,-16vh,0) scale(1.05)}
+  }
+  .aurora span:nth-child(4){
+    width:40vmin;height:40vmin;
+    top:38%;left:44%;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(255,255,255,.4) 0%,
+      transparent 66%);
+    animation:aurora4 28s ease-in-out infinite alternate;
+  }
+  @keyframes aurora4{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(8vw,-6vh,0) scale(1.22)}
+    100%{transform:translate3d(-8vw,8vh,0) scale(1.08)}
+  }
+  .aurora span:nth-child(5){
+    width:48vmin;height:48vmin;
+    bottom:0;right:-6vmin;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(220,240,255,.35) 0%,
+      transparent 66%);
+    animation:aurora5 30s ease-in-out infinite alternate;
+  }
+  @keyframes aurora5{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-6vw,-4vh,0) scale(1.15)}
+    100%{transform:translate3d(4vw,8vh,0) scale(1.05)}
+  }
+
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+    mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+  }
+
+  .wrap{
+    width:min(var(--maxw),100% - 40px);
+    margin-inline:auto;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ── SPLASH SCREEN ──────────────────────── */
+  .splash{
+    position:fixed;inset:0;z-index:999;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(900px 600px at 50% 30%,rgba(255,255,255,.10),transparent 65%),
+      radial-gradient(600px 400px at 80% 80%,rgba(180,200,255,.08),transparent 65%),
+      #040404;
+    transition:opacity .9s ease, visibility .9s ease;
+    text-align:center;
+    padding:40px;
+    overflow:hidden;
+  }
+  .splash::before{
+    content:"";
+    position:absolute;inset:0;pointer-events:none;opacity:.4;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 70%);
+    mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 70%);
+  }
+  .splash.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+
+  .splash-inner{
+    position:relative;
+    display:flex;flex-direction:column;
+    align-items:center;gap:0;
+    animation:splashRise .8s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes splashRise{
+    from{opacity:0;transform:translateY(20px) scale(.94)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+
+  .splash-logo{
+    width:118px;height:118px;
+    display:grid;place-items:center;
+    border-radius:32px;
+    background:linear-gradient(160deg,
+      rgba(255,255,255,.20) 0%,
+      rgba(255,255,255,.06) 55%,
+      rgba(255,255,255,.03) 100%);
+    border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(20px) saturate(180%);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.45),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      0 30px 80px -30px rgba(0,0,0,.95),
+      0 0 100px -30px rgba(255,255,255,.35);
+    margin-bottom:28px;
+    position:relative;
+    overflow:hidden;
+    animation:logoPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes logoPulse{
+    0%,100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.06), 0 30px 80px -30px rgba(0,0,0,.95), 0 0 100px -30px rgba(255,255,255,.35) }
+    50%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.10), 0 30px 80px -30px rgba(0,0,0,.95), 0 0 140px -30px rgba(255,255,255,.55) }
+  }
+  .splash-logo::before{
+    content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
+  }
+  .splash-logo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1px;
+    background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.32));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .splash-logo svg{
+    width:56px;height:56px;
+    stroke:#fff;fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round;
+    position:relative;z-index:2;
+    filter:drop-shadow(0 0 22px rgba(255,255,255,.55));
+    animation:logoFloat 3.4s ease-in-out infinite;
+  }
+  @keyframes logoFloat{
+    0%,100%{ transform:translateY(0) }
+    50%{ transform:translateY(-4px) }
+  }
+
+  .splash-title{
+    font-size:clamp(22px,3.2vw,30px);
+    font-weight:800;
+    letter-spacing:.18em;
+    color:#fff;
+    text-transform:uppercase;
+    line-height:1;
+    margin-bottom:14px;
+    text-shadow:0 0 40px rgba(255,255,255,.25);
+  }
+  .splash-subtitle{
+    font-size:11px;
+    letter-spacing:.42em;
+    color:var(--muted);
+    text-transform:uppercase;
+    font-weight:400;
+  }
+  .splash-subtitle::before,
+  .splash-subtitle::after{
+    content:"";
+    display:inline-block;
+    width:24px;height:1px;
+    background:rgba(255,255,255,.25);
+    vertical-align:middle;
+    margin:0 12px;
+  }
+
+  .splash-dots{
+    display:flex;gap:6px;margin-top:32px;justify-content:center;
+  }
+  .splash-dots span{
+    width:5px;height:5px;border-radius:50%;
+    background:rgba(255,255,255,.35);
+    animation:dotPulse 1.4s ease-in-out infinite;
+  }
+  .splash-dots span:nth-child(2){ animation-delay:.15s }
+  .splash-dots span:nth-child(3){ animation-delay:.30s }
+  @keyframes dotPulse{
+    0%,100%{ opacity:.25; transform:scale(.85) }
+    50%{ opacity:1; transform:scale(1.15) }
+  }
+
+  @media (max-width:520px){
+    .splash-logo{ width:96px;height:96px;border-radius:26px;margin-bottom:22px }
+    .splash-logo svg{ width:46px;height:46px }
+    .splash-title{ letter-spacing:.14em }
+    .splash-subtitle{ font-size:10px; letter-spacing:.36em }
+  }
+
+  /* ── header ─────────────────────────────── */
+  .site-header{
+    position:sticky;top:14px;z-index:60;
+    margin:14px auto 0;
+    width:min(var(--maxw),100% - 40px);
+    border-radius:999px;
+    background:linear-gradient(160deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 100%);
+    backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px -30px rgba(0,0,0,.8);
+  }
+  .nav{display:flex;align-items:center;gap:24px;height:60px;padding:0 14px 0 22px}
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    color:var(--txt);text-decoration:none;
+    font-size:13px;font-weight:800;letter-spacing:.16em;
+  }
+  .brand svg{width:20px;height:20px;flex:none}
+  .nav-links{margin-left:auto;display:flex;gap:26px}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:13px;
+    transition:color .18s ease;letter-spacing:.02em;position:relative;
+  }
+  .nav-links a:hover{color:var(--txt)}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;
+    background:rgba(255,255,255,.7);
+    transform:scaleX(0);transform-origin:center;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .nav-links a:hover::after{transform:scaleX(1)}
+  @media (max-width:760px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+
+  .btn{
+    --mx:0px;--my:0px;--scale:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:44px;padding:0 24px;
+    border-radius:999px;border:1px solid transparent;
+    font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;cursor:pointer;
+    transition:
+      transform .4s cubic-bezier(.34,1.56,.64,1),
+      background .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease;
+    white-space:nowrap;position:relative;overflow:hidden;
+    transform:translate(var(--mx), var(--my)) scale(var(--scale));
+    user-select:none;-webkit-tap-highlight-color:transparent;
+  }
+  .btn.magnetic-active{
+    transition:
+      transform .12s cubic-bezier(.22,.61,.36,1),
+      background .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease;
+  }
+  .btn-primary{
+    color:#0a0a0a;
+    background:linear-gradient(180deg,#ffffff 0%,#e3e3e3 100%);
+    border-color:rgba(255,255,255,.6);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.9),
+      inset 0 -1px 0 rgba(0,0,0,.08),
+      0 10px 30px -10px rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{
+    background:linear-gradient(180deg,#ffffff 0%,#f0f0f0 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 14px 36px -12px rgba(255,255,255,.5);
+  }
+  .btn-ghost{
+    color:var(--txt);
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border-color:rgba(255,255,255,.14);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px -16px rgba(0,0,0,.6);
+  }
+  .btn-ghost:hover{
+    border-color:rgba(255,255,255,.4);
+    background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+  }
+  .btn:active{ --scale:.97 }
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;transition:opacity .2s ease}
+  .btn-block{width:100%}
+  .btn-sm{height:38px;padding:0 18px;font-size:13px}
+
+  .hero{padding:92px 0 64px;text-align:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 16px;border-radius:999px;
+    font-size:11px;letter-spacing:.18em;color:var(--muted);
+    text-transform:uppercase;margin-bottom:28px;
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .dot{
+    width:6px;height:6px;border-radius:50%;background:#fff;
+    box-shadow:0 0 0 0 rgba(255,255,255,.7), 0 0 12px rgba(255,255,255,.9);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,255,255,.6), 0 0 12px rgba(255,255,255,.9)}
+    70%{box-shadow:0 0 0 10px rgba(255,255,255,0), 0 0 18px rgba(255,255,255,.4)}
+    100%{box-shadow:0 0 0 0 rgba(255,255,255,0), 0 0 12px rgba(255,255,255,.9)}
+  }
+  .hero h1{
+    font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:.12em;
+    font-weight:800;text-transform:uppercase;margin-bottom:20px;
+    background:linear-gradient(180deg,#ffffff 0%,#9a9a9a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(255,255,255,.15);
+  }
+  .hero h1 .thin{
+    color:var(--dim);-webkit-text-fill-color:var(--dim);
+    font-weight:400;letter-spacing:.32em;display:block;font-size:.42em;margin-bottom:.7em;
+  }
+  .hero p{font-size:16px;color:var(--muted);max-width:580px;margin:0 auto 32px}
+  .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:56px auto 0}
+  .stat{
+    padding:22px 12px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 20px 40px -28px rgba(0,0,0,.8);
+    position:relative;overflow:hidden;
+  }
+  .stat::before{
+    content:"";position:absolute;top:0;left:10%;right:10%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+  }
+  .stat b{display:block;font-size:20px;font-weight:700;letter-spacing:.02em}
+  .stat span{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+
+  section{padding:76px 0;scroll-margin-top:96px}
+  .divider{border-top:1px solid rgba(255,255,255,.06)}
+
+  .section-head{text-align:center;margin-bottom:44px}
+  .section-head .kicker{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--dim);margin-bottom:12px;
+  }
+  .section-head h2{font-size:24px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+  .section-head p{font-size:14px;color:var(--muted);max-width:540px;margin:12px auto 0}
+
+  .features-wrap{position:relative}
+  .grid{
+    display:flex;flex-wrap:nowrap;gap:16px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    padding:16px 4px 24px;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    cursor:grab;user-select:none;-webkit-user-select:none;
+  }
+  .grid::-webkit-scrollbar{display:none}
+  .grid:active{cursor:grabbing}
+  .grid:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:8px;border-radius:24px}
+
+  .card{
+    flex:0 0 clamp(248px, 80vw, 312px);
+    scroll-snap-align:start;scroll-snap-stop:always;
+    background:linear-gradient(160deg,
+      rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 55%,rgba(255,255,255,.02) 100%);
+    border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);
+    padding:24px;
+    min-height:198px;
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.03),0 24px 50px -30px rgba(0,0,0,.7);
+    transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+    position:relative;overflow:hidden;
+    cursor:pointer;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    opacity:.7;
+    z-index:3;
+  }
+  .card::after{
+    content:"";
+    position:absolute;right:18px;top:22px;
+    width:18px;height:18px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center/contain no-repeat;
+    transition:transform .3s ease,opacity .3s ease;
+    opacity:.55;
+    z-index:3;
+  }
+  .card:hover{border-color:rgba(255,255,255,.22)}
+  .card:hover::after{ transform:translateX(3px); opacity:1 }
+  .card:active{ transform:translateY(-2px) scale(.98) }
+  .card .ico{
+    width:44px;height:44px;display:grid;place-items:center;
+    border-radius:14px;margin-bottom:16px;color:#fff;
+    background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -12px rgba(0,0,0,.8);
+  }
+  .card .ico svg{width:20px;height:20px}
+  .card h3{font-size:15px;font-weight:600;margin-bottom:6px;letter-spacing:.01em;max-width:70%}
+  .card p{font-size:13.5px;color:var(--muted);line-height:1.55;max-width:74%}
+  .card.more{
+    border-style:dashed;border-color:rgba(255,255,255,.18);
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  }
+  .card.more h3{color:var(--txt)}
+  .card.more::after{ display:none }
+
+  .card .deco{
+    position:absolute;
+    right:-16px;
+    top:50%;
+    transform:translateY(-50%);
+    width:clamp(128px, 50%, 184px);
+    aspect-ratio:1/1;
+    color:#fff;
+    opacity:.30;
+    z-index:1;
+    pointer-events:none;
+    transition:opacity .35s ease, transform .5s cubic-bezier(.34,1.56,.64,1);
+    -webkit-mask-image: radial-gradient(circle at 45% 50%, #000 42%, transparent 88%);
+    mask-image: radial-gradient(circle at 45% 50%, #000 42%, transparent 88%);
+    will-change:opacity, transform;
+  }
+  .card:hover .deco{
+    opacity:.46;
+    transform:translateY(-50%) scale(1.05);
+  }
+  .card .deco svg{
+    width:100%;height:100%;display:block;
+    filter:drop-shadow(0 0 28px rgba(255,255,255,.24));
+  }
+  .card .ico,.card h3,.card p{ position:relative;z-index:2 }
+
+  .feat-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border-radius:999px;display:grid;place-items:center;
+    cursor:pointer;border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.03) 100%);
+    backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -20px rgba(0,0,0,.9),0 0 40px -18px rgba(255,255,255,.25);
+    color:#fff;z-index:20;
+    transition:border-color .2s ease,box-shadow .25s ease,background .2s ease,opacity .25s ease,transform .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .feat-nav.prev{ left:-22px }
+  .feat-nav.next{ right:-22px }
+  .feat-nav:hover{
+    border-color:rgba(255,255,255,.45);
+    background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.04) 100%);
+  }
+  .feat-nav:active{ transform:translateY(-50%) scale(.94) }
+  .feat-nav:disabled{ opacity:.2; cursor:not-allowed }
+  .feat-nav svg{ width:18px; height:18px }
+  @media (max-width:900px){
+    .feat-nav{ display:none }
+    .grid{ padding-inline:2px }
+  }
+
+  .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .value{
+    border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 24px 50px -30px rgba(0,0,0,.7);
+    padding:28px;text-align:center;position:relative;overflow:hidden;
+  }
+  .value::before{
+    content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  }
+  .value .num{font-size:11px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;margin-bottom:14px}
+  .value h3{font-size:16px;font-weight:600;margin-bottom:8px}
+  .value p{font-size:14px;color:var(--muted)}
+
+  /* ── TIM / PENGEMBANG ────────────────────── */
+  .team{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+    max-width:940px;
+    margin:0 auto;
+  }
+  @media (max-width:760px){
+    .team{ grid-template-columns:1fr; max-width:420px }
+  }
+
+  .member{
+    position:relative;
+    border-radius:22px;
+    padding:26px 20px 24px;
+    background:linear-gradient(160deg,
+      rgba(255,255,255,.10) 0%,
+      rgba(255,255,255,.03) 55%,
+      rgba(255,255,255,.02) 100%);
+    border:1px solid rgba(255,255,255,.11);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.24),
+      inset 0 -1px 0 rgba(255,255,255,.04),
+      0 30px 70px -30px rgba(0,0,0,.85);
+    text-align:center;
+    overflow:hidden;
+    transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .member::before{
+    content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+    z-index:2;
+  }
+  .member:hover{ border-color:rgba(255,255,255,.28) }
+
+  /* badge role di sudut */
+  .member .role{
+    position:absolute;top:14px;left:14px;
+    padding:4px 10px;border-radius:999px;
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:#fff;
+    background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+    z-index:3;
+  }
+  .member .role.owner{
+    background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(230,230,230,.85));
+    color:#0a0a0a;
+    border-color:rgba(255,255,255,.9);
+  }
+  .member .role.admin{
+    color:#fff;
+  }
+  .member .role.dev{
+    color:#fff;
+  }
+
+  /* avatar bulat */
+  .member .avatar{
+    width:88px;height:88px;
+    margin:8px auto 16px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    position:relative;
+    background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.45),
+      inset 0 -1px 0 rgba(255,255,255,.08),
+      0 20px 40px -18px rgba(0,0,0,.85),
+      0 0 60px -22px rgba(255,255,255,.4);
+    z-index:2;
+    overflow:hidden;
+  }
+  .member .avatar::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 55%);
+    pointer-events:none;
+  }
+  .member .avatar svg{
+    width:42px;height:42px;
+    color:#fff;
+    stroke:currentColor;fill:none;
+    stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 12px rgba(255,255,255,.5));
+    position:relative;z-index:2;
+  }
+  .member .avatar img{
+    width:100%;height:100%;object-fit:cover;border-radius:50%;
+    position:relative;z-index:2;
+  }
+
+  .member h3{
+    font-size:16px;font-weight:700;letter-spacing:.01em;
+    color:#fff;margin-bottom:4px;
+    position:relative;z-index:2;
+  }
+  .member .handle{
+    font-size:12px;color:var(--muted);letter-spacing:.08em;
+    margin-bottom:14px;
+    position:relative;z-index:2;
+  }
+  .member p{
+    font-size:13px;color:var(--muted);line-height:1.55;
+    position:relative;z-index:2;
+    margin-bottom:16px;
+  }
+
+  /* socials */
+  .member .socials{
+    display:flex;gap:8px;justify-content:center;
+    position:relative;z-index:2;
+  }
+  .member .socials a{
+    width:34px;height:34px;
+    border-radius:10px;
+    display:grid;place-items:center;
+    color:var(--muted);
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    text-decoration:none;
+    transition:border-color .2s ease,background .2s ease,color .2s ease,transform .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .member .socials a:hover{
+    color:#fff;
+    border-color:rgba(255,255,255,.4);
+    background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
+    transform:translateY(-2px);
+  }
+  .member .socials a:active{ transform:translateY(0) scale(.94) }
+  .member .socials a svg{
+    width:15px;height:15px;
+    stroke:currentColor;fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+
+  /* glow aksen khusus owner */
+  .member.owner{
+    background:linear-gradient(160deg,
+      rgba(255,255,255,.14) 0%,
+      rgba(255,255,255,.045) 55%,
+      rgba(255,255,255,.02) 100%);
+    border-color:rgba(255,255,255,.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      0 30px 80px -30px rgba(0,0,0,.9),
+      0 0 80px -30px rgba(255,255,255,.35);
+  }
+  .member.owner .avatar{
+    background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.08));
+    border-color:rgba(255,255,255,.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.6),
+      inset 0 -1px 0 rgba(255,255,255,.12),
+      0 20px 40px -18px rgba(0,0,0,.85),
+      0 0 90px -22px rgba(255,255,255,.55);
+  }
+
+  .join{display:grid;place-items:center;padding:76px 0 96px}
+  .form-card{
+    width:100%;max-width:460px;border-radius:24px;padding:30px;
+    background:linear-gradient(160deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.02) 100%);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 40px 90px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(255,255,255,.15);
+    position:relative;overflow:hidden;
+  }
+  .form-card::before{
+    content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  }
+  .form-card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1px;
+    background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.3));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .form-card > *{position:relative;z-index:1}
+  .form-card .form-head{text-align:center;margin-bottom:22px}
+  .form-card h2{font-size:20px;font-weight:700;letter-spacing:.01em}
+  .form-card .sub{font-size:13px;color:var(--muted);margin-top:6px}
+
+  .rules{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .rules li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:13.5px;color:var(--muted);line-height:1.55;
+    padding:12px 14px;border-radius:12px;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 18px -12px rgba(0,0,0,.6);
+    transition:border-color .2s ease,background .2s ease;
+    position:relative;overflow:hidden;
+  }
+  .rules li:hover{
+    border-color:rgba(255,255,255,.22);
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  }
+  .rules li .bul{
+    width:22px;height:22px;flex:none;margin-top:1px;display:grid;place-items:center;
+    border-radius:7px;color:#fff;font-size:11px;font-weight:700;
+    background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .rules li strong{color:var(--txt);font-weight:600}
+
+  .check{display:flex;align-items:flex-start;gap:10px;margin:4px 0 18px}
+  .check input{width:16px;height:16px;flex:none;margin-top:3px;accent-color:#fff;cursor:pointer}
+  .check label{font-size:12px;color:var(--muted);line-height:1.5;cursor:pointer}
+  .check input.invalid{outline:2px solid var(--err);outline-offset:2px;border-radius:4px}
+
+  .err{display:none;font-size:12px;color:var(--err);margin-top:6px;line-height:1.4}
+  .err.show{display:block}
+
+  .form-note{font-size:12px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.5}
+
+  .site-footer{
+    border-top:1px solid rgba(255,255,255,.06);padding:28px 0;
+    position:relative;z-index:1;margin-top:20px;
+  }
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:var(--dim);letter-spacing:.04em;
+  }
+  .foot .brand{font-size:12px;letter-spacing:.16em;color:var(--muted)}
+  .foot .brand svg{width:16px;height:16px}
+
+  .reveal{opacity:0;translate:0 16px}
+  .reveal.in{animation:revealIn .6s cubic-bezier(.22,.61,.36,1) forwards}
+  @keyframes revealIn{
+    from{opacity:0;translate:0 16px}
+    to{opacity:1;translate:0 0}
+  }
+
+  .card,.value,.stat,.form-card,.rules li,.member{
+    --rx:0deg;--ry:0deg;--lift:0px;--sx:50%;--sy:50%;
+    transform:
+      perspective(900px)
+      rotateX(var(--rx))
+      rotateY(var(--ry))
+      translateY(var(--lift));
+    transform-style:preserve-3d;
+    transition:
+      transform .55s cubic-bezier(.34,1.56,.64,1),
+      border-color .25s ease,box-shadow .25s ease,background .25s ease;
+    will-change:transform;
+  }
+  .value:hover,.stat:hover,.form-card:hover,.rules li:hover,.card:hover,.member:hover{ --lift:-4px }
+
+  .card.tilting,.value.tilting,.stat.tilting,.form-card.tilting,.rules li.tilting,.member.tilting{
+    transition:
+      transform .12s ease-out,
+      border-color .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .card.tilting,.value.tilting,.stat.tilting{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(255,255,255,.16);
+  }
+  .form-card.tilting{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.06),0 40px 90px -40px rgba(0,0,0,.9),0 0 90px -25px rgba(255,255,255,.22);
+  }
+  .rules li.tilting{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 26px -14px rgba(0,0,0,.7),0 0 40px -14px rgba(255,255,255,.18);
+  }
+  .member.tilting{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.06),0 30px 70px -30px rgba(0,0,0,.9),0 0 70px -22px rgba(255,255,255,.22);
+  }
+
+  .tilt-shine{
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    opacity:0;transition:opacity .35s ease;z-index:10;
+  }
+  .tilting > .tilt-shine{opacity:1}
+  .tilt-shine::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(620px circle at var(--sx) var(--sy),rgba(255,255,255,.16),rgba(255,255,255,.05) 28%,transparent 55%);
+  }
+  .tilt-shine::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:radial-gradient(280px circle at var(--sx) var(--sy),rgba(255,255,255,.9),rgba(255,255,255,.18) 32%,transparent 60%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+
+  .back-to-top{
+    position:fixed;right:22px;bottom:22px;z-index:70;
+    width:52px;height:52px;border-radius:999px;
+    display:grid;place-items:center;cursor:pointer;
+    border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.03) 100%);
+    backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05),0 20px 40px -20px rgba(0,0,0,.9),0 0 40px -18px rgba(255,255,255,.25);
+    color:#fff;opacity:0;transform:translateY(20px) scale(.85);pointer-events:none;
+    transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1),border-color .2s ease,box-shadow .25s ease,background .2s ease;
+    overflow:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  .back-to-top::before{
+    content:"";position:absolute;top:0;left:20%;right:20%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  }
+  .back-to-top svg{width:20px;height:20px;position:relative;z-index:2;transition:transform .3s ease}
+  .back-to-top.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  .back-to-top:hover{
+    border-color:rgba(255,255,255,.45);
+    background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.04) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 50px -20px rgba(0,0,0,.95),0 0 60px -20px rgba(255,255,255,.35);
+  }
+  .back-to-top:hover svg{transform:translateY(-2px)}
+  .back-to-top:active{transform:translateY(0) scale(.94)}
+  .back-to-top:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
+  .back-to-top .btt-shine{
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120px circle at var(--btt-x,50%) var(--btt-y,50%),rgba(255,255,255,.35),transparent 60%);
+    opacity:0;transition:opacity .3s ease;z-index:1;
+  }
+  .back-to-top:hover .btt-shine{opacity:1}
+
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:2px;width:0%;z-index:80;
+    background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.9),rgba(255,255,255,.35));
+    box-shadow:0 0 12px rgba(255,255,255,.5);
+    transition:width .08s linear;pointer-events:none;
+  }
+
+  .sheet-backdrop{
+    position:fixed;inset:0;z-index:90;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(10px) saturate(160%);
+    -webkit-backdrop-filter:blur(10px) saturate(160%);
+    opacity:0;pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .sheet-backdrop.open{opacity:1;pointer-events:auto}
+
+  .sheet{
+    position:fixed;left:50%;bottom:0;
+    transform:translate(-50%, 100%);
+    width:min(560px, 100%);
+    max-height:88vh;
+    z-index:91;
+    border-radius:28px 28px 0 0;
+    background:linear-gradient(160deg,rgba(20,20,20,.88) 0%,rgba(12,12,12,.92) 55%,rgba(8,8,8,.96) 100%);
+    border:1px solid rgba(255,255,255,.14);
+    border-bottom:none;
+    backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05),0 -30px 90px -20px rgba(0,0,0,.9),0 -10px 60px -20px rgba(255,255,255,.15);
+    display:flex;flex-direction:column;
+    transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+    will-change:transform;
+    touch-action:none;
+  }
+  .sheet.open{ transform:translate(-50%, 0) }
+  .sheet.dragging{ transition:none }
+  .sheet::before{
+    content:"";position:absolute;top:0;left:15%;right:15%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+    border-radius:2px;
+  }
+  .sheet-handle{
+    padding:14px 0 8px;display:flex;justify-content:center;flex:none;
+    cursor:grab;position:relative;z-index:3;
+  }
+  .sheet-handle:active{cursor:grabbing}
+  .sheet-handle::before{
+    content:"";display:block;
+    width:44px;height:4px;border-radius:999px;
+    background:rgba(255,255,255,.45);
+    transition:background .2s ease,width .2s ease;
+  }
+  .sheet-handle:hover::before{ background:rgba(255,255,255,.7); width:56px }
+
+  .sheet-scroll{
+    flex:1;overflow-y:auto;padding:0 24px 28px;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent;
+    -webkit-overflow-scrolling:touch;
+  }
+  .sheet-scroll::-webkit-scrollbar{width:4px}
+  .sheet-scroll::-webkit-scrollbar-track{background:transparent}
+  .sheet-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+  .sheet-close{
+    position:absolute;top:14px;right:14px;
+    width:38px;height:38px;border-radius:999px;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    color:#fff;cursor:pointer;z-index:4;
+    transition:border-color .2s ease,background .2s ease,transform .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sheet-close:hover{
+    border-color:rgba(255,255,255,.45);
+    background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));
+  }
+  .sheet-close:active{ transform:scale(.92) }
+  .sheet-close svg{ width:16px; height:16px }
+
+  .sheet-content{display:flex;flex-direction:column;gap:18px}
+  .sheet-ico{
+    width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 32px -16px rgba(0,0,0,.8);
+    margin-bottom:2px;
+  }
+  .sheet-ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  .sheet-title{font-size:22px;font-weight:700;letter-spacing:.01em;color:#fff;line-height:1.2}
+  .sheet-desc{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .sheet-divider{height:1px;margin:6px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+  .sheet-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+  .sheet-details{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:-4px}
+  .sheet-details li{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:13.5px;color:var(--muted);line-height:1.55;
+    padding:10px 12px;border-radius:10px;
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.07);
+  }
+  .sheet-details li::before{
+    content:"";flex:none;width:6px;height:6px;border-radius:50%;
+    background:#fff;margin-top:7px;
+    box-shadow:0 0 8px rgba(255,255,255,.6);
+  }
+  .sheet-details li strong{ color:var(--txt); font-weight:600 }
+  .sheet-cta{margin-top:6px}
+
+  @media (max-width:600px){
+    .back-to-top{width:46px;height:46px;right:16px;bottom:16px}
+    .back-to-top svg{width:18px;height:18px}
+    .sheet-scroll{padding:0 20px 24px}
+    .sheet-title{font-size:20px}
+    .card .deco{ width:clamp(104px, 46%, 148px); right:-14px }
+    .card h3{ max-width:72% }
+    .card p{ max-width:78% }
+    .member .avatar{ width:76px; height:76px }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;translate:0 0}
+    .reveal.in{animation:none}
+    .dot{animation:none}
+    .splash-inner,.splash-logo,.splash-logo svg{ animation:none }
+    .splash-dots span{ animation:none; opacity:.6 }
+    html{scroll-behavior:auto}
+    .aurora span{ animation:none }
+    .card,.value,.stat,.form-card,.rules li,.member{transform:none!important;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+    .tilt-shine{display:none}
+    .back-to-top{transition:opacity .2s ease}
+    .sheet,.sheet-backdrop{transition-duration:.15s}
+  }
+</style>
+</head>
+<body id="top">
+
+  <div class="aurora" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+        </svg>
+      </div>
+      <div class="splash-title">𝚃𝙷𝙴 𝙸𝙽𝚃𝙴𝚁𝚁𝚄𝙿𝚃𝙾𝚁</div>
+      <div class="splash-subtitle">Website</div>
+      <div class="splash-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="THE INTERRUPTOR">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+        </svg>
+        <span>THE INTERRUPTOR</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#komunitas">Komunitas</a>
+        <a href="#tim">Tim</a>
+        <a href="#join">Gabung</a>
+      </nav>
+      <a class="btn btn-ghost btn-sm" href="#join">Gabung</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill"><span class="dot"></span> Online · 30+ member</span>
+        <h1><span class="thin">THE</span>INTERRUPTOR</h1>
+        <p>
+          Server Discord serbaguna: AI chat, HD photo, Pinterest finder, hapus background,
+          mini games, dan masih banyak lagi. Semua dalam satu tempat — dengan komunitas
+          yang ramah dan sopan.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#join">Gabung Sekarang</a>
+          <a class="btn btn-ghost" href="#fitur">Lihat Fitur</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>12+</b><span>Fitur</span></div>
+          <div class="stat"><b>100+</b><span>Member</span></div>
+          <div class="stat"><b>35+</b><span>Bots</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="divider">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Fitur</p>
+          <h2>Semua yang kamu butuhkan, dalam satu server</h2>
+          <p>Geser ke kanan untuk jelajahi, lalu <strong>klik salah satu kartu</strong> untuk lihat detailnya.</p>
+        </div>
+
+        <div class="features-wrap">
+          <button class="feat-nav prev" type="button" id="feat-prev" aria-label="Fitur sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="grid" id="features-grid" tabindex="0" role="region" aria-label="Daftar fitur (bisa di-scroll ke kanan)">
+
+            <article class="card" data-key="ai-chat" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M78 52a22 22 0 0 1-22 22H28l4-8a22 22 0 1 1 46-14Z"/>
+                  <circle cx="44" cy="52" r="2.6" fill="currentColor" stroke="none"/>
+                  <circle cx="54" cy="52" r="2.6" fill="currentColor" stroke="none"/>
+                  <circle cx="64" cy="52" r="2.6" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-4.5A8 8 0 1 1 21 12Z"/>
+                </svg>
+              </div>
+              <h3>AI Chat</h3>
+              <p>Ngobrol, tanya apa saja, atau minta bantuan menulis — dijawab instan oleh AI.</p>
+            </article>
+
+            <article class="card" data-key="hd-photo" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="14" y="22" width="62" height="48" rx="4"/>
+                  <circle cx="30" cy="38" r="4"/>
+                  <path d="m20 66 18-18 10 10 12-12 16 16" opacity="0.7"/>
+                  <path d="M74 20l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.6"/>
+                  <path d="m21 15-4.6-4.6L7 20"/>
+                </svg>
+              </div>
+              <h3>HD Photo</h3>
+              <p>Upscale gambar jadi lebih tajam dan jernih tanpa pecah, hasil siap disimpan.</p>
+            </article>
+
+            <article class="card" data-key="pinterest" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="40" cy="40" r="24"/>
+                  <path d="m58 58 22 22"/>
+                  <circle cx="40" cy="40" r="14" opacity="0.35"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.6-3.6"/>
+                </svg>
+              </div>
+              <h3>Pinterest Finder</h3>
+              <p>Cari referensi foto, wallpaper, atau ide desain langsung dari Pinterest.</p>
+            </article>
+
+            <article class="card" data-key="remove-bg" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="14" y="22" width="72" height="56" rx="4"/>
+                  <rect x="18" y="26" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <rect x="38" y="26" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <rect x="58" y="26" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <rect x="28" y="36" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <rect x="48" y="36" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <rect x="68" y="36" width="10" height="10" fill="currentColor" stroke="none" opacity="0.22"/>
+                  <circle cx="50" cy="52" r="10"/>
+                  <path d="M34 78c4-10 12-16 16-16s12 6 16 16"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3 21 9-9"/>
+                  <path d="M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/>
+                  <path d="M19 11l.7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7L19 11Z"/>
+                </svg>
+              </div>
+              <h3>Hapus Background AI</h3>
+              <p>Hapus background foto otomatis dalam hitungan detik, hasilnya rapi.</p>
+            </article>
+
+            <article class="card" data-key="play-music" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M60 70V26l26-5v44"/>
+                  <circle cx="50" cy="72" r="10"/>
+                  <circle cx="76" cy="67" r="10"/>
+                  <path d="M20 42c-3 5-3 11 0 16" opacity="0.6"/>
+                  <path d="M14 36c-5 9-5 20 0 29" opacity="0.35"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22c4 0 6-2.7 6-6 0-4-4-5-3-10-3 1.5-5 4-5 6.5 0 1-.5 1.5-1 1.5-.8 0-1-.8-1-1.5C7 14 6 15.5 6 16.5 6 19.5 8 22 12 22Z"/>
+                </svg>
+              </div>
+              <h3>Streak</h3>
+              <p>Jaga streak harian kamu, kumpulkan poin, dan naik ke papan peringkat.</p>
+            </article>
+
+            <article class="card" data-key="play-music" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M60 70V26l26-5v44"/>
+                  <circle cx="50" cy="72" r="10"/>
+                  <circle cx="76" cy="67" r="10"/>
+                  <path d="M20 42c-3 5-3 11 0 16" opacity="0.6"/>
+                  <path d="M14 36c-5 9-5 20 0 29" opacity="0.35"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V6l10-2v12"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="16" cy="16" r="3"/>
+                </svg>
+              </div>
+              <h3>Play Music</h3>
+              <p>Putar lagu favorit langsung di voice channel, antre dan kontrol dari chat.</p>
+            </article>
+
+            <article class="card" data-key="sosmed-converter" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 40h56l-12-12"/>
+                  <path d="M78 60H22l12 12"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 8h13l-3-3"/>
+                  <path d="M20 16H7l3 3"/>
+                </svg>
+              </div>
+              <h3>Konversi Sosmed</h3>
+              <p>Ubah link atau media dari satu platform sosial ke format lain dengan cepat.</p>
+            </article>
+
+            <article class="card" data-key="bypass-link" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M42 58a14 14 0 0 0 20 0l14-14a14 14 0 0 0-20-20l-4 4"/>
+                  <path d="M58 42a14 14 0 0 0-20 0L24 56a14 14 0 0 0 20 20l4-4"/>
+                  <path d="M50 18l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 6"/>
+                  <path d="M14 11a4 4 0 0 0-5.7 0L5.7 13.6a4 4 0 0 0 5.7 5.7L12.6 18"/>
+                </svg>
+              </div>
+              <h3>Auto Bypass Link</h3>
+              <p>Buka link yang terhalang shortener atau redirect tanpa harus klik satu per satu.</p>
+            </article>
+
+            <article class="card" data-key="roblox-script" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M38 32 18 50l20 18"/>
+                  <path d="M62 32l20 18-20 18"/>
+                  <path d="M56 26 44 74"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 8-4 4 4 4"/>
+                  <path d="m15 8 4 4-4 4"/>
+                </svg>
+              </div>
+              <h3>Script Roblox Finder</h3>
+              <p>Temukan script Roblox yang kamu butuhkan, lengkap dengan pencarian cepat.</p>
+            </article>
+
+            <article class="card" data-key="mini-games" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="12" y="38" width="76" height="30" rx="15"/>
+                  <path d="M32 46v14M25 53h14"/>
+                  <circle cx="68" cy="49" r="3"/>
+                  <circle cx="76" cy="57" r="3"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="12" rx="5"/>
+                  <path d="M7 11v4M5 13h4"/>
+                  <circle cx="16" cy="12" r="1"/>
+                  <circle cx="18.5" cy="14.5" r="1"/>
+                </svg>
+              </div>
+              <h3>Mini Games</h3>
+              <p>Banyak mini games seru untuk mengisi waktu luang bareng member lain.</p>
+            </article>
+
+            <article class="card" data-key="roblox-forum" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 24h48v30H42l-10 8v-8H18Z"/>
+                  <path d="M48 46h30v24H68l-8 6v-6H48Z" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5h16v11H8l-4 4V5Z"/>
+                </svg>
+              </div>
+              <h3>Forum Game Roblox</h3>
+              <p>Diskusi, review, dan sharing seputar game Roblox bersama komunitas.</p>
+            </article>
+
+            <article class="card" data-key="stalking-sosmed" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 50s14-20 38-20 38 20 38 20-14 20-38 20S12 50 12 50Z"/>
+                  <circle cx="50" cy="50" r="13"/>
+                  <circle cx="50" cy="50" r="5" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <h3>Stalking Sosmed</h3>
+              <p>Cek profil publik sosial media dengan cepat dan rapi — dalam batas yang wajar.</p>
+            </article>
+
+            <article class="card more" data-key="more" role="button" tabindex="0">
+              <span class="deco" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="50" cy="50" r="32"/>
+                  <path d="M50 32v36M32 50h36"/>
+                </svg>
+              </span>
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </div>
+              <h3>Dan masih banyak lagi</h3>
+              <p>Fitur baru ditambahkan terus. Punya request? Sampaikan di channel saran.</p>
+            </article>
+
+          </div>
+
+          <button class="feat-nav next" type="button" id="feat-next" aria-label="Fitur berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="komunitas" class="divider">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Komunitas</p>
+          <h2>Member yang ramah dan sopan</h2>
+          <p>
+            Kami menjaga ruang ini tetap nyaman untuk semua orang. Di sini kamu bisa
+            bertanya tanpa takut ditertawakan, dan berpendapat tanpa saling menyerang.
+          </p>
+        </div>
+
+        <div class="values">
+          <article class="value reveal">
+            <p class="num">01</p>
+            <h3>Ramah</h3>
+            <p>Member baru disambut dengan baik. Bertanya apa pun akan dibantu, bukan diabaikan.</p>
+          </article>
+          <article class="value reveal">
+            <p class="num">02</p>
+            <h3>Sopan</h3>
+            <p>Bahasa dijaga, tidak ada toxic, tidak ada spam. Semua diatur oleh aturan yang jelas.</p>
+          </article>
+          <article class="value reveal">
+            <p class="num">03</p>
+            <h3>Aktif</h3>
+            <p>Channel selalu hidup, moderator responsif, dan event rutin diadakan untuk member.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIM PENGEMBANG / ADMIN -->
+    <section id="tim" class="divider">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Tim</p>
+          <h2>Pengembang &amp; Admin</h2>
+          <p>Tiga orang di balik layar yang menjaga server ini tetap hidup dan aman.</p>
+        </div>
+
+        <div class="team">
+
+          <article class="member owner reveal">
+            <span class="role owner">Owner</span>
+            <div class="avatar">
+              <span class="fallback" aria-hidden="true"></span>
+              <img
+                src="https://s.imgz.io/2026/12/31/71491f7c874bf712f9b32.jpeg"
+                alt="Foto profil Interruptor"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <h3>palaa</h3>
+            <p class="handle">@palaa0431</p>
+            <p>Pendiri server. Fokus bikin fitur baru dan jaga kualitas komunitas.</p>
+            <div class="socials" aria-label="Kontak">
+              <a href="#" aria-label="Discord" title="Discord">
+                <svg viewBox="0 0 24 24"><path d="M20.3 4.6A19 19 0 0 0 15.5 3l-.6 1.2a17 17 0 0 0-5.8 0L8.5 3a19 19 0 0 0-4.8 1.6C2 8 1.4 11.5 1.8 15c2 1.5 4 2.3 6 2.8l1.2-1.9c-.7-.2-1.4-.6-2-1l.5-.4c4 1.9 8.4 1.9 12.4 0l.5.4c-.6.4-1.3.8-2 1l1.2 1.9c2-.5 4-1.3 6-2.8.4-3.5-.2-7-1.3-10.4Z"/></svg>
+              </a>
+              <a href="#" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C7.5 2.8 6.4 3.1 6.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 5 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+              </a>
+              <a href="#" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="member reveal">
+            <span class="role admin">Admin</span>
+            <div class="avatar">
+              <span class="fallback" aria-hidden="true"></span>
+              <img
+                src="https://s.imgz.io/2026/12/31/714927e02df52ba5d8968.jpeg"
+                alt="Foto profil Moderator"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <h3>nezzzcihuy</h3>
+            <p class="handle">@nezzzcihuy</p>
+            <p>Admin yang jaga ketertiban dan bantu member kalau ada masalah.</p>
+            <div class="socials" aria-label="Kontak">
+              <a href="#" aria-label="Discord" title="Discord">
+                <svg viewBox="0 0 24 24"><path d="M20.3 4.6A19 19 0 0 0 15.5 3l-.6 1.2a17 17 0 0 0-5.8 0L8.5 3a19 19 0 0 0-4.8 1.6C2 8 1.4 11.5 1.8 15c2 1.5 4 2.3 6 2.8l1.2-1.9c-.7-.2-1.4-.6-2-1l.5-.4c4 1.9 8.4 1.9 12.4 0l.5.4c-.6.4-1.3.8-2 1l1.2 1.9c2-.5 4-1.3 6-2.8.4-3.5-.2-7-1.3-10.4Z"/></svg>
+              </a>
+              <a href="#" aria-label="X" title="X">
+                <svg viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg>
+              </a>
+              <a href="#" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="member reveal">
+            <span class="role dev">Developer</span>
+            <div class="avatar">
+              <span class="fallback" aria-hidden="true"></span>
+              <img
+                src="https://s.imgz.io/2026/12/31/714858762bf976dd4a760.jpg"
+                alt="Foto profil Developer"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <h3>Fajri the vokalis</h3>
+            <p class="handle">@fajrianvokalis</p>
+            <p>Orang di balik bot, fitur, dan semua tools yang bikin server ini jalan.</p>
+            <div class="socials" aria-label="Kontak">
+              <a href="#" aria-label="Discord" title="Discord">
+                <svg viewBox="0 0 24 24"><path d="M20.3 4.6A19 19 0 0 0 15.5 3l-.6 1.2a17 17 0 0 0-5.8 0L8.5 3a19 19 0 0 0-4.8 1.6C2 8 1.4 11.5 1.8 15c2 1.5 4 2.3 6 2.8l1.2-1.9c-.7-.2-1.4-.6-2-1l.5-.4c4 1.9 8.4 1.9 12.4 0l.5.4c-.6.4-1.3.8-2 1l1.2 1.9c2-.5 4-1.3 6-2.8.4-3.5-.2-7-1.3-10.4Z"/></svg>
+              </a>
+              <a href="#" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C7.5 2.8 6.4 3.1 6.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 5 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+              </a>
+              <a href="#" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="join divider">
+      <div class="wrap" style="display:grid;place-items:center">
+        <div class="form-card reveal">
+
+          <div class="form-head">
+            <h2>Rules Server</h2>
+            <p class="sub">Baca dulu sebelum gabung, biar sama-sama nyaman.</p>
+          </div>
+
+          <ul class="rules">
+            <li><span class="bul">1</span><div>Jangan bikin kerusuhan — kalau mau ribut, <strong>PM langsung</strong>, jangan di sini.</div></li>
+            <li><span class="bul">2</span><div>Jangan sebar link <strong>phising</strong> atau sejenisnya.</div></li>
+            <li><span class="bul">3</span><div>Toxic <strong>sewajarnya</strong> — jangan bawa-bawa fisik atau ortu, senormal mungkin.</div></li>
+            <li><span class="bul">4</span><div>Tolak keras <strong>segala bentuk penipuan</strong>.</div></li>
+            <li><span class="bul">5</span><div>Jangan sebar video <strong>pencuci mata</strong> — ini tempat nongki, bukan tempat coli.</div></li>
+            <li><span class="bul">6</span><div>Jangan salah gunakan <strong>jabatan</strong> — pakai sewajarnya sesuai rules.</div></li>
+            <li><span class="bul">7</span><div>Jangan sebar <strong>identitas berlebihan</strong> — cukup nama atau akun platform lain.</div></li>
+          </ul>
+
+          <form id="join-form" novalidate>
+            <div class="check">
+              <input id="agree" name="agree" type="checkbox" aria-describedby="err-agree" />
+              <label for="agree">Saya sudah baca dan setuju mengikuti aturan komunitas di atas.</label>
+            </div>
+            <p class="err" id="err-agree" role="alert" style="margin-top:-8px;margin-bottom:14px"></p>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">
+              Gabung ke Server
+            </button>
+
+            <p class="form-note">Kamu akan diarahkan ke Discord setelah verifikasi.</p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+        </svg>
+        <span>THE INTERRUPTOR</span>
+      </a>
+      <p>© 2025 THE INTERRUPTOR · Komunitas Discord</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <span class="btt-shine" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="m5 12 7-7 7 7"/>
+    </svg>
+  </button>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-handle" id="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" id="sheet-close" aria-label="Tutup detail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="sheet-scroll" id="sheet-scroll">
+      <div class="sheet-content" id="sheet-content"></div>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    const splash = document.getElementById("splash");
+    if (!splash) return;
+    document.documentElement.classList.add("splash-active");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const HOLD_MS = reduce ? 900 : 2000;
+    const FADE_MS = reduce ? 200 : 900;
+    function hideSplash() {
+      splash.classList.add("hide");
+      document.documentElement.classList.remove("splash-active");
+      setTimeout(function () {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, FADE_MS + 100);
+    }
+    function earlyDismiss(e) {
+      if (e && e.type === "keydown") {
+        if (e.key !== "Escape" && e.key !== "Enter" && e.key !== " ") return;
+      }
+      clearTimeout(timer);
+      hideSplash();
+      splash.removeEventListener("click", earlyDismiss);
+      document.removeEventListener("keydown", earlyDismiss);
+    }
+    const timer = setTimeout(function () {
+      hideSplash();
+      splash.removeEventListener("click", earlyDismiss);
+      document.removeEventListener("keydown", earlyDismiss);
+    }, HOLD_MS);
+    splash.addEventListener("click", earlyDismiss);
+    document.addEventListener("keydown", earlyDismiss);
+  })();
+
+  const REDIRECT_URL = "https://discord.gg/Tu7jmAm7j";
+
+  const FEATURES = {
+    "ai-chat": {
+      name: "AI Chat",
+      icon: "M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-4.5A8 8 0 1 1 21 12Z",
+      desc: "Ngobrol, tanya apa saja, atau minta bantuan menulis — dijawab instan oleh AI yang siap 24/7.",
+      details: [
+        "Ngobrol santai atau serius dengan AI kapan saja",
+        "Minta bantuan menulis: caption, paragraf, atau kode",
+        "Tanya apa saja — pengetahuan umum hingga tips teknis"
+      ]
+    },
+    "hd-photo": {
+      name: "HD Photo",
+      icon: "M3 3h18v18H3z M8.5 8.5h.01 M21 15l-4.6-4.6L7 20",
+      desc: "Upscale gambar jadi lebih tajam dan jernih tanpa pecah, hasil siap disimpan.",
+      details: [
+        "Upscale gambar 2x–4x lebih tajam",
+        "Cocok untuk foto profil, wallpaper, atau print",
+        "Hasil bisa langsung diunduh tanpa watermark"
+      ]
+    },
+    "pinterest": {
+      name: "Pinterest Finder",
+      icon: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M20 20l-3.6-3.6",
+      desc: "Cari referensi foto, wallpaper, atau ide desain langsung dari Pinterest.",
+      details: [
+        "Cari referensi visual hanya dengan kata kunci",
+        "Simpan gambar favorit langsung ke koleksi",
+        "Cocok untuk desainer, editor, atau pencari inspirasi"
+      ]
+    },
+    "remove-bg": {
+      name: "Hapus Background AI",
+      icon: "M3 21l9-9 M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z",
+      desc: "Hapus background foto otomatis dalam hitungan detik, hasilnya rapi.",
+      details: [
+        "Background otomatis hilang dalam hitungan detik",
+        "Hasil transparan, siap ditempel ke desain lain",
+        "Bisa untuk foto produk, selfie, atau foto grup"
+      ]
+    },
+    "streak": {
+      name: "Streak",
+      icon: "M12 22c4 0 6-2.7 6-6 0-4-4-5-3-10-3 1.5-5 4-5 6.5 0 1-.5 1.5-1 1.5-.8 0-1-.8-1-1.5C7 14 6 15.5 6 16.5 6 19.5 8 22 12 22Z",
+      desc: "Jaga streak harian kamu, kumpulkan poin, dan naik ke papan peringkat.",
+      details: [
+        "Login setiap hari untuk menjaga streak tetap hidup",
+        "Kumpulkan poin untuk naik di papan peringkat",
+        "Streak panjang buka akses fitur eksklusif"
+      ]
+    },
+    "play-music": {
+      name: "Play Music",
+      icon: "M9 18V6l10-2v12 M6 18a3 3 0 1 0 0 0 M16 16a3 3 0 1 0 0 0",
+      desc: "Putar lagu favorit langsung di voice channel, antre dan kontrol dari chat.",
+      details: [
+        "Putar lagu apa saja di voice channel",
+        "Antre playlist, skip, atau loop sesuai selera",
+        "Kontrol penuh lewat command chat — tanpa keluar voice"
+      ]
+    },
+    "sosmed-converter": {
+      name: "Konversi Sosmed",
+      icon: "M4 8h13l-3-3 M20 16H7l3 3",
+      desc: "Ubah link atau media dari satu platform sosial ke format lain dengan cepat.",
+      details: [
+        "Salin link dari satu platform, ubah ke format lain",
+        "Unduh video tanpa watermark dari banyak situs",
+        "Cukup tempel link, bot langsung proses"
+      ]
+    },
+    "bypass-link": {
+      name: "Auto Bypass Link",
+      icon: "M10 13a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 6 M14 11a4 4 0 0 0-5.7 0L5.7 13.6a4 4 0 0 0 5.7 5.7L12.6 18",
+      desc: "Buka link yang terhalang shortener atau redirect tanpa harus klik satu per satu.",
+      details: [
+        "Buka link yang terhalang shortener atau iklan",
+        "Tidak perlu klik satu per satu — bot ambil link aslinya",
+        "Aman dan cepat, tinggal tempel link-nya"
+      ]
+    },
+    "roblox-script": {
+      name: "Script Roblox Finder",
+      icon: "M9 8l-4 4 4 4 M15 8l4 4-4 4",
+      desc: "Temukan script Roblox yang kamu butuhkan, lengkap dengan pencarian cepat.",
+      details: [
+        "Cari script berdasarkan kata kunci atau kategori",
+        "Lihat detail, rating, dan penggunaan tiap script",
+        "Salin langsung atau simpan ke daftar favorit"
+      ]
+    },
+    "mini-games": {
+      name: "Mini Games",
+      icon: "M2 7h20v12H2z M7 11v4 M5 13h4 M16 12h.01 M18.5 14.5h.01",
+      desc: "Banyak mini games seru untuk mengisi waktu luang bareng member lain.",
+      details: [
+        "Banyak mini games seru: quiz, tebak-tebakan, dan lainnya",
+        "Main bareng member lain di channel khusus",
+        "Papan skor real-time dan hadiah untuk pemenang"
+      ]
+    },
+    "roblox-forum": {
+      name: "Forum Game Roblox",
+      icon: "M4 5h16v11H8l-4 4V5Z",
+      desc: "Diskusi, review, dan sharing seputar game Roblox bersama komunitas.",
+      details: [
+        "Diskusi game, update, atau tips bareng member lain",
+        "Review game baru atau share pengalaman bermain",
+        "Channel terpisah untuk tiap kategori game"
+      ]
+    },
+    "stalking-sosmed": {
+      name: "Stalking Sosmed",
+      icon: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+      desc: "Cek profil publik sosial media dengan cepat dan rapi — dalam batas yang wajar.",
+      details: [
+        "Cek profil publik sosial media dengan private",
+        "Lihat info dasar tanpa perlu buka banyak tab",
+        "Hormati privasi — hanya untuk akun publik"
+      ]
+    },
+    "more": {
+      name: "Dan masih banyak lagi",
+      icon: "M12 5v14M5 12h14",
+      desc: "Fitur baru ditambahkan terus. Punya request? Sampaikan di channel saran.",
+      details: [
+        "Fitur baru ditambahkan secara berkala",
+        "Request fitur lewat channel saran",
+        "Vote fitur favoritmu untuk diprioritaskan"
+      ]
+    }
+  };
+
+  const form      = document.getElementById("join-form");
+  const agree     = document.getElementById("agree");
+  const submitBtn = document.getElementById("submit-btn");
+  const errAgree  = document.getElementById("err-agree");
+
+  function setAgreeError(message) {
+    if (message) {
+      errAgree.textContent = message;
+      errAgree.classList.add("show");
+      agree.classList.add("invalid");
+      agree.setAttribute("aria-invalid", "true");
+    } else {
+      errAgree.textContent = "";
+      errAgree.classList.remove("show");
+      agree.classList.remove("invalid");
+      agree.removeAttribute("aria-invalid");
+    }
+  }
+  function validateAgree() {
+    if (!agree.checked) return "Kamu harus menyetujui aturan komunitas dulu.";
+    return "";
+  }
+  agree.addEventListener("change", function () { setAgreeError(validateAgree()); });
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const msgAgree = validateAgree();
+    setAgreeError(msgAgree);
+    if (msgAgree) { agree.focus(); return; }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Menghubungkan...";
+    setTimeout(function () { window.location.href = REDIRECT_URL; }, 650);
+  });
+
+  (function () {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    const observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el, index) {
+      el.style.animationDelay = (index % 6) * 45 + "ms";
+      observer.observe(el);
+    });
+  })();
+
+  (function () {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const buttons = Array.from(document.querySelectorAll(".btn"));
+    if (!buttons.length) return;
+    const STRENGTH = 0.35, RANGE = 70;
+    let pending = false, lastEvt = null;
+    function resetBtn(el) {
+      el.style.setProperty("--mx", "0px");
+      el.style.setProperty("--my", "0px");
+      el.classList.remove("magnetic-active");
+    }
+    function update() {
+      pending = false;
+      const e = lastEvt; if (!e) return;
+      for (let i = 0; i < buttons.length; i++) {
+        const el = buttons[i];
+        if (el.disabled) { resetBtn(el); continue; }
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx, dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const trigger = Math.max(rect.width, rect.height) / 2 + RANGE;
+        if (dist < trigger) {
+          el.style.setProperty("--mx", (dx * STRENGTH).toFixed(2) + "px");
+          el.style.setProperty("--my", (dy * STRENGTH).toFixed(2) + "px");
+          el.classList.add("magnetic-active");
+        } else if (el.classList.contains("magnetic-active")) {
+          resetBtn(el);
+        }
+      }
+    }
+    document.addEventListener("mousemove", function (e) {
+      lastEvt = e;
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () {
+      buttons.forEach(resetBtn); lastEvt = null;
+    });
+    window.addEventListener("scroll", function () {
+      if (!lastEvt) return;
+      if (!pending) { pending = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { buttons.forEach(resetBtn); lastEvt = null; }
+    });
+  })();
+
+  (function () {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const MAX_TILT = 7;
+    const SELECTOR = ".card, .value, .stat, .form-card, .rules li, .member";
+    const els = Array.from(document.querySelectorAll(SELECTOR));
+    if (!els.length) return;
+    els.forEach(function (el) {
+      if (!el.querySelector(":scope > .tilt-shine")) {
+        const shine = document.createElement("span");
+        shine.className = "tilt-shine";
+        shine.setAttribute("aria-hidden", "true");
+        el.appendChild(shine);
+      }
+      let rafId = null, lastE = null;
+      function apply() {
+        rafId = null;
+        const e = lastE; if (!e) return;
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width / 2);
+        const dy = (e.clientY - cy) / (rect.height / 2);
+        const nx = Math.max(-1, Math.min(1, dx));
+        const ny = Math.max(-1, Math.min(1, dy));
+        const rx = (-ny) * MAX_TILT;
+        const ry = nx * MAX_TILT;
+        el.style.setProperty("--rx", rx.toFixed(2) + "deg");
+        el.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        el.style.setProperty("--sx", ((nx * 0.5 + 0.5) * 100).toFixed(1) + "%");
+        el.style.setProperty("--sy", ((ny * 0.5 + 0.5) * 100).toFixed(1) + "%");
+        el.classList.add("tilting");
+      }
+      el.addEventListener("mousemove", function (e) {
+        lastE = e;
+        if (!rafId) rafId = requestAnimationFrame(apply);
+      });
+      el.addEventListener("mouseleave", function () {
+        lastE = null;
+        el.classList.remove("tilting");
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  })();
+
+  (function () {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DURATION = 700;
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+    let activeRaf = null;
+    function smoothScrollTo(targetY, duration) {
+      duration = duration || DURATION;
+      if (reduceMotion) {
+        window.scrollTo({ top: targetY, behavior: "instant" }); return;
+      }
+      if (activeRaf) cancelAnimationFrame(activeRaf);
+      const startY = window.scrollY || window.pageYOffset;
+      const diff = targetY - startY;
+      if (Math.abs(diff) < 1) return;
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutCubic(progress);
+        window.scrollTo({ top: startY + diff * eased, behavior: "instant" });
+        if (progress < 1) activeRaf = requestAnimationFrame(step);
+        else activeRaf = null;
+      }
+      activeRaf = requestAnimationFrame(step);
+    }
+    function headerOffset() {
+      const header = document.querySelector(".site-header");
+      if (!header) return 0;
+      return header.offsetHeight + 24;
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        const href = link.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        let targetY;
+        if (target === document.body) targetY = 0;
+        else {
+          const rect = target.getBoundingClientRect();
+          targetY = window.scrollY + rect.top - headerOffset();
+        }
+        smoothScrollTo(Math.max(0, targetY));
+        if (history.pushState) history.pushState(null, "", href);
+      });
+    });
+    window.__smoothScrollTo = smoothScrollTo;
+    window.__smoothScrollTop = function () { smoothScrollTo(0); };
+  })();
+
+  (function () {
+    const btn = document.getElementById("back-to-top");
+    const progress = document.getElementById("scroll-progress");
+    const SHOW_AFTER = 400;
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (btn) btn.classList.toggle("visible", y > SHOW_AFTER);
+      if (progress) {
+        const pct = Math.min(100, Math.max(0, (y / max) * 100));
+        progress.style.width = pct.toFixed(2) + "%";
+      }
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (typeof window.__smoothScrollTop === "function") window.__smoothScrollTop();
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      if (!window.matchMedia("(pointer: coarse)").matches) {
+        btn.addEventListener("mousemove", function (e) {
+          const r = btn.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          btn.style.setProperty("--btt-x", x.toFixed(1) + "%");
+          btn.style.setProperty("--btt-y", y.toFixed(1) + "%");
+        });
+        btn.addEventListener("mouseleave", function () {
+          btn.style.setProperty("--btt-x", "50%");
+          btn.style.setProperty("--btt-y", "50%");
+        });
+      }
+    }
+  })();
+
+  (function () {
+    const grid = document.getElementById("features-grid");
+    if (!grid) return;
+    const prevBtn = document.getElementById("feat-prev");
+    const nextBtn = document.getElementById("feat-next");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let suppressClick = false;
+
+    function updateNav() {
+      const max = grid.scrollWidth - grid.clientWidth;
+      const x = grid.scrollLeft;
+      if (prevBtn) prevBtn.disabled = x <= 2;
+      if (nextBtn) nextBtn.disabled = x >= max - 2;
+    }
+    function cardStep() {
+      const card = grid.querySelector(".card");
+      if (!card) return 300;
+      const style = getComputedStyle(grid);
+      const gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 16;
+      return card.offsetWidth + gap;
+    }
+    function scrollByCard(dir) {
+      const step = cardStep();
+      grid.scrollBy({ left: dir * step, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => scrollByCard(1));
+    grid.addEventListener("scroll", () => requestAnimationFrame(updateNav), { passive: true });
+    window.addEventListener("resize", updateNav, { passive: true });
+    updateNav();
+
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      let isDown = false, startX = 0, startScroll = 0, moved = false, snapTimer = null, rafId = null, lastClientX = 0;
+      function applyDrag() {
+        rafId = null;
+        if (!isDown) return;
+        const dx = lastClientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        grid.scrollLeft = startScroll - dx;
+      }
+      grid.addEventListener("mousedown", function (e) {
+        if (e.button !== 0) return;
+        isDown = true; moved = false;
+        startX = e.clientX; lastClientX = e.clientX;
+        startScroll = grid.scrollLeft;
+        grid.style.scrollSnapType = "none";
+        grid.style.cursor = "grabbing";
+        document.body.style.cursor = "grabbing";
+        document.body.style.userSelect = "none";
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (!isDown) return;
+        lastClientX = e.clientX;
+        if (!rafId) rafId = requestAnimationFrame(applyDrag);
+      }, { passive: true });
+      function endDrag() {
+        if (!isDown) return;
+        isDown = false;
+        grid.style.cursor = "";
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (moved) {
+          suppressClick = true;
+          setTimeout(() => suppressClick = false, 120);
+          const step = cardStep();
+          const idx = Math.round(grid.scrollLeft / step);
+          const max = grid.scrollWidth - grid.clientWidth;
+          const target = Math.max(0, Math.min(idx * step, max));
+          grid.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
+          clearTimeout(snapTimer);
+          snapTimer = setTimeout(function () { grid.style.scrollSnapType = ""; }, 600);
+        } else {
+          grid.style.scrollSnapType = "";
+        }
+      }
+      window.addEventListener("mouseup", endDrag);
+      window.addEventListener("blur", function () { if (isDown) endDrag(); });
+      grid.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    }
+
+    grid.addEventListener("keydown", function (e) {
+      if (document.body.classList.contains("sheet-open")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); scrollByCard(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); scrollByCard(-1); }
+      else if (e.key === "Home") { e.preventDefault(); grid.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" }); }
+      else if (e.key === "End") { e.preventDefault(); grid.scrollTo({ left: grid.scrollWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
+    });
+
+    grid.addEventListener("click", function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); return; }
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const key = card.dataset.key;
+      if (!key || !FEATURES[key]) return;
+      openSheet(key);
+    });
+    grid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const key = card.dataset.key;
+      if (!key || !FEATURES[key]) return;
+      e.preventDefault();
+      openSheet(key);
+    });
+  })();
+
+  const sheetBackdrop = document.getElementById("sheet-backdrop");
+  const sheet         = document.getElementById("sheet");
+  const sheetContent  = document.getElementById("sheet-content");
+  const sheetClose    = document.getElementById("sheet-close");
+  const sheetHandle   = document.getElementById("sheet-handle");
+  const sheetScroll   = document.getElementById("sheet-scroll");
+  let lastFocused = null;
+
+  function renderSheet(key) {
+    const f = FEATURES[key];
+    if (!f) return;
+    sheetContent.innerHTML = `
+      <div class="sheet-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="${f.icon}"/></svg>
+      </div>
+      <h3 class="sheet-title" id="sheet-title">${f.name}</h3>
+      <p class="sheet-desc">${f.desc}</p>
+      <div class="sheet-divider"></div>
+      <p class="sheet-label">Yang bisa kamu lakukan</p>
+      <ul class="sheet-details">
+        ${f.details.map(d => `<li>${d}</li>`).join("")}
+      </ul>
+      <a class="btn btn-primary btn-block sheet-cta" href="${REDIRECT_URL}" target="_blank" rel="noopener">Gabung Sekarang</a>
+    `;
+    sheetScroll.scrollTop = 0;
+  }
+
+  function openSheet(key) {
+    if (!FEATURES[key]) return;
+    lastFocused = document.activeElement;
+    renderSheet(key);
+    sheetBackdrop.classList.add("open");
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("sheet-open");
+    sheet.setAttribute("tabindex", "-1");
+    setTimeout(() => sheetClose.focus(), 250);
+  }
+
+  function closeSheet() {
+    sheetBackdrop.classList.remove("open");
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("sheet-open");
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      setTimeout(() => lastFocused.focus(), 250);
+    }
+  }
+
+  sheetBackdrop.addEventListener("click", closeSheet);
+  sheetClose.addEventListener("click", closeSheet);
+
+  (function () {
+    let startY = 0, currentY = 0, dragging = false, startTime = 0;
+    function onStart(e) {
+      const touch = e.touches ? e.touches[0] : e;
+      startY = touch.clientY;
+      currentY = startY;
+      dragging = true;
+      startTime = performance.now();
+      sheet.classList.add("dragging");
+    }
+    function onMove(e) {
+      if (!dragging) return;
+      const touch = e.touches ? e.touches[0] : e;
+      currentY = touch.clientY;
+      const dy = Math.max(0, currentY - startY);
+      if (dy > 0) {
+        sheet.style.transform = `translate(-50%, ${dy}px)`;
+        sheetBackdrop.style.opacity = String(Math.max(0, 1 - dy / 400));
+      }
+    }
+    function onEnd() {
+      if (!dragging) return;
+      dragging = false;
+      sheet.classList.remove("dragging");
+      const dy = Math.max(0, currentY - startY);
+      const dt = performance.now() - startTime;
+      const velocity = dy / dt;
+      const shouldClose = dy > 120 || velocity > 0.8;
+      sheet.style.transform = "";
+      sheetBackdrop.style.opacity = "";
+      if (shouldClose) closeSheet();
+      startY = 0; currentY = 0;
+    }
+    sheetHandle.addEventListener("touchstart", onStart, { passive: true });
+    sheetHandle.addEventListener("touchmove", onMove, { passive: true });
+    sheetHandle.addEventListener("touchend", onEnd);
+    sheetHandle.addEventListener("touchcancel", onEnd);
+    sheetHandle.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      onStart(e);
+      function move(ev) { onMove(ev); }
+      function up() {
+        onEnd();
+        window.removeEventListener("mousemove", move);
+        window.removeEventListener("mouseup", up);
+      }
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", up);
+    });
+  })();
+
+  document.addEventListener("keydown", function (e) {
+    if (!sheet.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeSheet(); return; }
+    if (e.key === "Tab") {
+      const focusables = sheet.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!sheet.classList.contains("open")) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "Home" || e.key === "End") e.preventDefault();
+  }, true);
+</script>
+</body>
+</html>
